@@ -455,6 +455,10 @@ ${transcript}` });
         className={`pwa-curtain${focus !== null || expanded ? " is-on" : ""}`}
         aria-hidden="true"
       />
+      <div className="offer-construction">
+        <strong>Under construction</strong>
+        <span>This is a work-in-progress demo of the Cove interface.</span>
+      </div>
       <header className="offer-head">
         <div className="offer-brand">
           <span className="offer-mark" aria-hidden="true">
