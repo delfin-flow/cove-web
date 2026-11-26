@@ -1,0 +1,1099 @@
+/* The offer page's own styles.
+   A landing page around the widget — no shell chrome, no app frame. Component
+   appearance consumes the same semantic tokens as the app; no literal palette
+   except the brand mark's dot. */
+
+/* The page adopts the DelfinFlow site palette (violet / paper / ink) by
+   overriding the semantic tokens the app already consumes — the widget inherits
+   them, so the page and the surface read as one brand.
+   Source of truth: ../delfin-flow-website/src/styles/global.css :root. */
+.pwa-body {
+  margin: 0;
+  /* The page and the widget share one control scale. */
+  --control-h: 24px;
+  --control-radius: 6px;
+  --control-font: 11px;
+  --control-pad: 10px;
+  background: var(--paper, #fbfafd);
+  color: var(--ink, #211a38);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+
+  --bg: #fbfafd;                    /* paper */
+  --surface: #ffffff;               /* card */
+  --surface-raised: #ffffff;
+  --surface-sunken: #f4f1fa;
+  --text: #211a38;                  /* ink */
+  --text-muted: #5a5270;            /* ink-soft */
+  --text-faint: #8b84a0;
+  --border: rgba(108, 63, 170, 0.14);
+  --border-strong: #c9bce4;
+  --accent: #6c3faa;                /* violet */
+  --accent-strong: #45297a;         /* violet-deep */
+  --accent-soft: #f0e9fa;
+  --on-accent: #ffffff;
+  --selected: #f0e9fa;
+  --focus: #6c3faa;
+  --draft: #2f7d5a;                 /* green, toned for the violet set */
+  --draft-soft: #e9f5ee;
+  --draft-border: #6fb08c;
+  --work-bg: #faf8fd;
+  --work-border: #e9e2f5;
+  --tool-ok-bg: #edf6ef;
+  --tool-fail-bg: #fbeef0;
+
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --shadow-sm: 0 2px 10px rgba(46, 26, 82, 0.06);
+  --shadow-md: 0 14px 40px rgba(46, 26, 82, 0.12);
+  --shadow-lg: 0 24px 64px rgba(46, 26, 82, 0.22);
+}
+
+.offer {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.offer-head,
+.offer-foot {
+  flex: 0 0 auto;
+}
+
+/* ---- header ---- */
+
+.offer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.offer-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.offer-mark {
+  color: var(--accent-strong);
+  font-size: 14px;
+}
+
+.offer-name {
+  font-family: "Sora", "Segoe UI", system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.offer-tag,
+.offer-muted {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.offer-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.offer-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.offer-nav a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+.offer-btn {
+  height: var(--control-h);
+  padding: 0 var(--control-pad);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---- hero ---- */
+
+/* The page scrolls as a page: the columns align to the top and the widget has
+   its own height, so added content (form, skills) never squeezes the surface. */
+.offer-main {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  grid-auto-rows: minmax(0, 1fr);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr) 290px;
+  align-items: stretch;
+  gap: 28px;
+  padding: 20px 0 16px;
+}
+
+.offer-kicker {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.offer-hero {
+  align-self: start;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.offer-hero h1 {
+  font-family: "Sora", "Segoe UI", system-ui, sans-serif;
+  margin: 10px 0 14px;
+  font-size: 30px;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.offer-lede {
+  margin: 0;
+  max-width: 48ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ---- the widget, framed like a product shot ---- */
+
+.offer-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 0;
+}
+
+.offer-stage-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.offer-frame {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.offer-frame .chat-widget {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+}
+
+/* ---- side column ---- */
+
+.offer-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.offer-card,
+.pwa-model,
+.pwa-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+/* ---- the sample form and the two slots ---- */
+
+.pwa-form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.pwa-form-card > .pwa-muted {
+  margin: 0;
+  font-size: 11px;
+}
+
+.pwa-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
+  align-items: end;
+}
+
+.pwa-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.pwa-field input {
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+
+.pwa-field input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.pwa-form .pwa-button {
+  grid-column: 2;
+  justify-self: end;
+}
+
+.pwa-slots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.pwa-slot-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* An empty slot says so in place. The node has no React children: the only
+   writer is a granted capability, so no re-render can wipe a filled slot. */
+.pwa-slot {
+  margin: 0;
+  min-height: 64px;
+  padding: 8px 10px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.pwa-slot:empty::before {
+  content: "empty — filled by a capability call";
+  color: var(--text-faint);
+}
+
+.pwa-slot[data-cove-slot-filled="true"] {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---- skills and grants ---- */
+
+.pwa-skill-list,
+.pwa-grant-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pwa-skill {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pwa-skill-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.pwa-skill-text .pwa-muted {
+  font-size: 11px;
+}
+
+.pwa-skill.is-placeholder {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.pwa-skill .pwa-button {
+  flex: 0 0 auto;
+}
+
+.pwa-grant {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  font-size: 11px;
+}
+
+.pwa-grant-call {
+  color: var(--text);
+}
+
+.pwa-grant-slot,
+.pwa-grant-state {
+  color: var(--text-muted);
+}
+
+.pwa-grant.is-spent .pwa-grant-call,
+.pwa-grant.is-spent .pwa-grant-slot {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+.pwa-switch {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.pwa-switch input {
+  margin-top: 3px;
+}
+
+.pwa-switch .pwa-muted {
+  font-size: 11px;
+}
+
+.offer-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.pwa-model-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pwa-model-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pwa-button {
+  height: var(--control-h);
+  padding: 0 var(--control-pad);
+  border: 1px solid var(--accent);
+  border-radius: var(--control-radius);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font: inherit;
+  font-size: var(--control-font);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pwa-button:disabled {
+  border-color: var(--border);
+  background: var(--surface-sunken);
+  color: var(--text-faint);
+  cursor: default;
+}
+
+.pwa-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pwa-progress-track {
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+.pwa-progress-bar {
+  height: 100%;
+  background: var(--accent);
+  transition: width 120ms linear;
+}
+
+.pwa-error {
+  margin: 0;
+  font-size: 11px;
+  color: var(--red-700);
+}
+
+.pwa-muted {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ---- footer ---- */
+
+.offer-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--border);
+}
+
+.offer-foot p {
+  margin: 6px 0 0;
+  max-width: 62ch;
+}
+
+.offer-foot-links {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.offer-foot-links a {
+  color: var(--accent-strong);
+}
+
+/* The page's session bar shows the model's full name (the app's cap truncates
+   "SmolLM2 135M Instruct"), and the selectors may use the whole line. */
+.pwa-body .chat-session-bar .select-button {
+  max-width: 260px;
+}
+
+.pwa-body .chat-session-bar .select-value {
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* Stacked layout (narrow windows): the page scrolls again and the widget keeps
+   a real height instead of collapsing to its content. Declared last so it
+   overrides the base rules above, not the other way round. */
+@media (max-width: 1100px) {
+  .offer {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .offer-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    overflow: visible;
+  }
+
+  .offer-hero,
+  .offer-side {
+    overflow: visible;
+  }
+
+  .offer-frame {
+    flex: 0 0 auto;
+    height: 62vh;
+    min-height: 420px;
+  }
+}
+
+/* "The owner tried to chat and the model is not loaded yet." The page steps back
+   behind a curtain, so the model panel is the one lit thing on screen; its
+   button lifts twice. No shadow, no movement of the panel itself. */
+.pwa-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(33, 26, 56, 0.38);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.pwa-curtain.is-on {
+  opacity: 1;
+}
+
+.pwa-model {
+  position: relative;
+  z-index: 50;
+}
+
+/* A focused region is the one thing above the curtain, including the model
+   panel when the chat is expanded. */
+
+
+.pwa-model.is-calling .pwa-button {
+  animation: pwa-nudge-button 900ms cubic-bezier(0.2, 0, 0, 1) 2;
+}
+
+@keyframes pwa-nudge-button {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-model {
+    transition: none;
+  }
+
+  .pwa-model.is-calling .pwa-button {
+    animation: none;
+  }
+}
+
+/* The summary slot holds a sentence or two, so it gets room to be read. */
+.pwa-slot[data-cove-slot="form-summary"] {
+  min-height: 108px;
+}
+
+/* One focus at a time: the curtain dims the page, `.is-lit` keeps a region at
+   full contrast above it. */
+.is-lit {
+  position: relative;
+  /* Above the curtain (55): the focused region is the one thing not dimmed. */
+  z-index: 60;
+}
+
+/* The chat, expanded: it grows past its column and covers half of each
+   neighbour, which is the point — more room to read while writing. */
+.offer-frame {
+  position: relative;
+}
+
+.offer-expand {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 45;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.offer-expand:hover,
+.offer-expand:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.offer-frame.is-expanded {
+  position: fixed;
+  /* A third narrower than the full overlay: 1325 → ~880 at 1440 wide. */
+  inset: 5vh 19vw;
+  z-index: 65;
+  margin: 0;
+  box-shadow: var(--shadow-lg);
+}
+
+/* A skills/resource row: the label takes the room, the action sits at the right
+   edge, on every row, whatever the button's text. */
+.pwa-skill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 30px;
+}
+
+.pwa-skill-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pwa-skill > .pwa-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* The mandate dialog: same surface language as the page, no new palette. */
+.pwa-modal-scope {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(33, 26, 56, 0.4);
+}
+
+.pwa-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(360px, 100%);
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.pwa-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pwa-modal input {
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+}
+
+.pwa-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ---- temporal research session ------------------------------------------- */
+/* It overlaps the chat entirely except that chat's own title row, which stays
+   visible but clearly dormant: this is a session on top, not a replacement. */
+.research-panel {
+  position: absolute;
+  inset: 38px 0 0 0; /* the real offset arrives inline, from the title row */
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.research-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-sunken);
+}
+
+.research-title {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.research-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+
+.research-turn {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.research-turn.is-user {
+  align-self: flex-end;
+  max-width: 85%;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.research-turn.is-assistant {
+  background: var(--surface-sunken);
+  color: var(--text);
+}
+
+.research-composer {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.research-composer input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+}
+
+/* While the temporal session is open, the chat's own header steps back. */
+.offer-frame.is-researching .chat-title-bar {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* The page's controls share the widget's scale, declared last for the same
+   reason: one system, wherever a control appears. */
+.pwa-body .pwa-button,
+.pwa-body .offer-btn,
+.pwa-body .pwa-btn {
+  box-sizing: border-box;
+  height: var(--control-h);
+  min-height: var(--control-h);
+  padding: 0 var(--control-pad);
+  border-radius: var(--control-radius);
+  font-size: var(--control-font);
+  line-height: 1;
+}
+
+/* What is granted, where it was granted: a badge under the resource's name. */
+.pwa-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: 10px;
+  line-height: 15px;
+  color: var(--text-faint);
+  vertical-align: 1px;
+}
+
+.pwa-badge.is-granted {
+  border-style: solid;
+  border-color: var(--draft-border);
+  background: var(--draft-soft);
+  color: var(--draft);
+}
+
+.pwa-badge.is-available {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.pwa-badge.is-spent {
+  border-style: solid;
+  border-color: var(--border-strong);
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+}
+
+/* ---- initial context panel ------------------------------------------------ */
+.pwa-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.pwa-init {
+  /* Room above the panel, and room inside it: this is the page's first
+     paragraph about the environment, not a footnote. */
+  margin-top: 20px;
+  padding: 16px;
+}
+
+.pwa-init-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* The switch belongs to the header: no label, no state chip. */
+.pwa-switch-toggle {
+  appearance: none;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.pwa-switch-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform 160ms ease;
+}
+
+.pwa-switch-toggle:checked {
+  background: var(--accent);
+}
+
+.pwa-switch-toggle:checked::after {
+  transform: translateX(14px);
+}
+
+.pwa-switch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* A switch, not a checkbox: the state is the point. */
+.pwa-switch-row input[type="checkbox"] {
+  appearance: none;
+  width: 30px;
+  height: 16px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.pwa-switch-row input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform 160ms ease;
+}
+
+.pwa-switch-row input[type="checkbox"]:checked {
+  background: var(--accent);
+}
+
+.pwa-switch-row input[type="checkbox"]:checked::after {
+  transform: translateX(14px);
+}
+
+.pwa-init-text {
+  /* `auto` width with margins: a 100% width plus insets overflows the card, which
+     is what clipped the right edge and its rounding. */
+  width: auto;
+  box-sizing: border-box;
+  padding: 10px;
+  min-height: 220px;
+  /* No rule anywhere in this panel: the field is a sunken block, not a boxed
+     input, so nothing reads as a separator under the header. */
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.pwa-init-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+/* ---- workspaces panel ----------------------------------------------------- */
+.pwa-workspaces {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.pwa-workspace-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pwa-workspace-clear {
+  align-self: flex-end;
+}
+
+/* The permission panels share the column's rhythm: one gap, whichever panels
+   the column holds. */
+.offer-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* Panels — one header/body split for every card                     */
+/* ---------------------------------------------------------------- */
+
+.pwa-skills,
+.pwa-workspaces,
+.pwa-model,
+.pwa-init,
+.pwa-form-card,
+.offer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.pwa-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-sunken);
+}
+
+.pwa-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  min-height: 0;
+}
+
+/* The model's name and size are body content; the header says only "Model". */
+.pwa-model .pwa-model-title {
+  flex-wrap: nowrap;
+  border: none;
+  background: transparent;
+}
+
+.pwa-model .pwa-model-title strong {
+  font-size: 12px;
+}
+
+.pwa-model .pwa-model-title strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Every body row carries its own inset — no row may sit flush to the card edge. */
+.pwa-model > .pwa-model-title {
+  padding: 10px 12px 0;
+}
+
+.pwa-model > .pwa-model-line {
+  padding: 8px 12px 0;
+}
+
+.pwa-model > .pwa-muted,
+.pwa-model > .pwa-error,
+.pwa-model > .pwa-progress {
+  padding: 6px 12px 0;
+}
+
+.pwa-model > *:last-child {
+  padding-bottom: 12px;
+}
+
+.pwa-init-head {
+  min-height: 35px;
+  padding: 7px 12px;
+  margin: 0;
+  /* No rule under this header: the panel is one form, and its first control
+     already separates itself. */
+  background: var(--surface-sunken);
+}
+
+.pwa-init > .pwa-init-text,
+.pwa-init > .pwa-init-actions {
+  margin-left: 12px;
+  margin-right: 12px;
+}
+
+.pwa-init > .pwa-init-text {
+  margin-top: 10px;
+  border-radius: var(--radius-sm);
+}
+
+.pwa-init > .pwa-init-actions {
+  margin-bottom: 10px;
+}

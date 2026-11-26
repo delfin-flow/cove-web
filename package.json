@@ -1,0 +1,43 @@
+{
+  "name": "cove-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:pwa": "vite --config vite.pwa.config.ts",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "inspect": "node scripts/inspect.mjs",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "build:pwa": "tsc --noEmit && vite build --config vite.pwa.config.ts",
+    "preview:pwa": "vite preview --config vite.pwa.config.ts",
+    "deploy:pwa": "node scripts/deploy-pwa.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1",
+    "@tauri-apps/api": "^2",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "@testing-library/jest-dom": "^6",
+    "@testing-library/react": "^16",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "eslint": "^9",
+    "eslint-plugin-react-hooks": "^5",
+    "eslint-plugin-react-refresh": "^0.4",
+    "globals": "^15",
+    "jsdom": "^26",
+    "playwright-core": "^1.64.1",
+    "typescript": "^5.7",
+    "typescript-eslint": "^8",
+    "vite": "^7",
+    "vitest": "^3"
+  }
+}

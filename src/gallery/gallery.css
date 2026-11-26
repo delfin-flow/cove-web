@@ -1,0 +1,87 @@
+/* ---------------------------------------------------------------- */
+/* Gallery chrome                                                    */
+/* ---------------------------------------------------------------- */
+
+/* The stage. Deliberately darker than the app background and than the widget
+   surface, so the chat panel reads as an object sitting on it rather than
+   dissolving into the page — the preview must show the widget's real edges. */
+.gallery-body {
+  margin: 0;
+  background: #d3d9e2;
+}
+
+:root[data-theme="dark"] .gallery-body {
+  background: #05070a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .gallery-body {
+    background: #05070a;
+  }
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.gallery-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  overflow: auto;
+  justify-content: center;
+  /* One third of the viewport — the width the chat column actually gets in the
+     shell, so a preview is judged at the size it will ship at. */
+  --col-w: calc(100vw / 3 - 20px);
+}
+
+.gallery--wide .gallery-grid {
+  --col-w: calc((100vw - 40px) / 2);
+}
+
+.gallery--full .gallery-grid {
+  --col-w: calc(100vw - 40px);
+}
+
+.gallery-column {
+  /* Basis is one third of the viewport; a multi-column round shrinks them to
+     fit rather than scrolling sideways. */
+  flex: 0 1 var(--col-w);
+  min-width: 0;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--border, #e4e9f0);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+  overflow: hidden;
+  transition: outline-color 140ms ease;
+  outline: 2px solid transparent;
+  box-shadow: 0 1px 2px rgb(30 52 82 / 10%), 0 8px 24px rgb(30 52 82 / 12%);
+}
+
+.gallery-column.is-picked {
+  outline-color: var(--accent, #0878e8);
+}
+
+.gallery-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+
+.gallery-stage > .chat-widget {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: none;
+  border-radius: 0;
+}
+

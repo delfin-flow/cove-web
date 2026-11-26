@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-pwa/
+dist-ssr/
+*.local
+
+# Gallery preference log (dev only)
+.gallery/
+
+# Local secrets / env
+.env
+.env.*
+!.env.example
+
+.DS_Store
