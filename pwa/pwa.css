@@ -116,6 +116,24 @@
   letter-spacing: 0.01em;
 }
 
+.offer-attribution {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.25;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.offer-attribution a {
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+
+.offer-attribution a:hover {
+  text-decoration: underline;
+}
+
 .offer-tag,
 .offer-muted {
   color: var(--text-muted);

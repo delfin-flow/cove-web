@@ -465,6 +465,10 @@ ${transcript}` });
             ◆
           </span>
           <span className="offer-name">Cove</span>
+          <span className="offer-attribution">
+            <a href="https://delfinflow.com">delfinflow.com</a>
+            <span>© DelfinFlow</span>
+          </span>
           <span className="offer-tag">local-first AI workbench</span>
         </div>
         <nav className="offer-nav" aria-label="Showcase">
@@ -680,20 +684,6 @@ ${transcript}` });
         </div>
       ) : null}
 
-      <footer className="offer-foot">
-        <div>
-          <span className="offer-kicker">Open source</span>
-          <p className="offer-muted">
-            The chat widget is developed in the open as part of Cove. This page is its public,
-            installable showcase; a dedicated repository link will appear here when the widget is
-            published on its own.
-          </p>
-        </div>
-        <div className="offer-foot-links">
-          <a href="https://delfinflow.com">delfinflow.com</a>
-          <span className="offer-muted">© DelfinFlow</span>
-        </div>
-      </footer>
     </div>
   );
 };
