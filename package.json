@@ -39,5 +39,6 @@
     "typescript-eslint": "^8",
     "vite": "^7",
     "vitest": "^3"
-  }
+  },
+  "license": "BSD-3-Clause"
 }

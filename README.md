@@ -36,4 +36,4 @@ pnpm dev -- --open "http://localhost:5173/?fixtures"
 
 ## License
 
-[Apache-2.0](LICENSE)
+[BSD-3-Clause](LICENSE)
